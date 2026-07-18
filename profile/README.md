@@ -1,25 +1,46 @@
 # Sprinkle
 
-> Developer cloud with on-chain billing, AI, smart wallets, relay, compute, storage, and automation under one API.
+> One platform for AI, wallets, compute, storage, and automation — billed on-chain, down to the request.
 
-Sprinkle is a developer platform where every API call is metered with **cSPRINK**, an ERC-20 credit token on Robinhood Chain. Every spend is an on-chain transaction: auditable, tamper-proof, and portable.
+Sprinkle gives developers a single API to access AI models, managed crypto wallets, relay transactions, file storage, a key-value store, background compute, and custom domains. Every feature is metered with **cSPRINK** credits — an ERC-20 token on Robinhood Chain — so every charge is a public on-chain transaction you can verify yourself.
 
----
-
-## Repositories
-
-| Repo | Description |
-|------|-------------|
-| [sprinkle-api](https://github.com/sprinklelabs/sprinkle-api) | Express 5 REST API, auth, AI, billing, wallets, relay |
-| [sprinkle-dashboard](https://github.com/sprinklelabs/sprinkle-dashboard) | React dashboard, projects, AI studio, usage & billing |
-| [sprinkle-site](https://github.com/sprinklelabs/sprinkle-site) | Marketing site and product documentation |
-| [sprinkle-db](https://github.com/sprinklelabs/sprinkle-db) | PostgreSQL schema and Drizzle ORM migrations |
-| [sprinkle-sdk](https://github.com/sprinklelabs/sprinkle-sdk) | TypeScript SDK, React Query client, and Zod schemas |
-| [sprinkle-contracts](https://github.com/sprinklelabs/sprinkle-contracts) | Smart contracts, SprinkleCredits, DataRegistry, Payments |
+No black-box billing. No surprise invoices. Every credit spent is a transaction hash.
 
 ---
 
-## Architecture
+## What You Can Build
+
+- **AI-powered apps** — chat, image generation, vision analysis, voice transcription, all through one API
+- **Wallets-as-a-service** — generate and manage Ethereum wallets for your users without handling private keys yourself
+- **Gasless transactions** — relay on-chain actions for your users so they never need to hold ETH for gas
+- **File hosting** — upload, store, and serve files with per-file access control
+- **Serverless KV** — a fast key-value store scoped to each of your projects
+- **Background jobs** — queue async compute tasks and track their status
+- **Custom domains** — point your own domain to your Sprinkle project
+
+---
+
+## The Dashboard
+
+Everything is managed from the Sprinkle dashboard at /app.
+
+**AI Studio** — Chat with any supported model, generate images, analyze images with vision, or transcribe audio. Every response shows the credit cost and a link to the on-chain proof of the charge.
+
+**Projects** — Organize everything into projects, each with its own API keys, file storage, KV store, and activity log.
+
+**Wallets** — View and manage Ethereum wallets generated for you and your users. Private keys are encrypted server-side.
+
+**Relay** — Send on-chain transactions for your users without them needing ETH for gas.
+
+**Compute** — Queue and monitor async background jobs.
+
+**Files** — Upload, store, and serve files. Public files are CDN-served, private files are access-controlled.
+
+**Billing** — View your cSPRINK balance, top up, and browse full spending history. Every line item links to the on-chain transaction hash.
+
+---
+
+## App Architecture
 
 ```mermaid
 flowchart LR
@@ -37,23 +58,21 @@ flowchart LR
         keys["API Keys"]
         analytics["Analytics"]
         tasks["Tasks"]
-        build["Build"]
     end
 
     subgraph API ["sprinkle-api — Express 5"]
         direction TB
-        auth["auth<br/>nonce · verify · oauth"]
-        aiRoute["ai<br/>chat · image · vision · transcribe"]
+        auth["auth"]
+        aiRoute["ai"]
         walletsRoute["wallets"]
         relayRoute["relay"]
         computeRoute["compute"]
-        storageRoute["storage + files"]
+        storageRoute["storage"]
         domainsRoute["domains"]
         billingRoute["billing"]
         keysRoute["keys"]
         analyticsRoute["analytics"]
         tasksRoute["tasks"]
-        buildRoute["build"]
     end
 
     subgraph Infra ["Infrastructure"]
@@ -82,18 +101,28 @@ flowchart LR
     keysRoute --> pg
     analyticsRoute --> pg
     tasksRoute --> pg
-    buildRoute --> pg
 ```
 
 ---
 
-## What makes Sprinkle different
+## On-Chain Billing
 
-**On-chain billing.** Credit balances are ERC-20 token balances on Robinhood Chain, not database rows. Every AI call fires a spend() transaction. Users can audit every deduction on a block explorer. The platform cannot silently adjust your credits.
+When you make any metered API call, Sprinkle fires a spend() transaction on the SprinkleCredits contract and sends you the transaction hash alongside the response. You can verify every charge independently on the Robinhood Chain explorer.
 
-**One SDK, every primitive.** AI (streaming chat, images, vision, transcription), managed wallets, relay network, KV store, file storage, and compute jobs, all under a single authenticated API.
+If the on-chain spend cannot confirm due to RPC issues, Sprinkle asks: "Show response without proof?" — Yes reveals the content and retries in background, No discards it with no charge.
 
-**Model-agnostic AI.** Route requests to GPT-4o, Claude 3.7, Gemini 2.5, or Llama 3.3, all priced in the same credits, all with the same on-chain proof of delivery.
+---
+
+## Repositories
+
+| Repo | Description |
+|------|-------------|
+| [sprinkle-api](https://github.com/sprinklelabs/sprinkle-api) | Express 5 REST API, auth, AI, billing, wallets, relay |
+| [sprinkle-dashboard](https://github.com/sprinklelabs/sprinkle-dashboard) | React dashboard, projects, AI studio, usage & billing |
+| [sprinkle-site](https://github.com/sprinklelabs/sprinkle-site) | Marketing site and product documentation |
+| [sprinkle-db](https://github.com/sprinklelabs/sprinkle-db) | PostgreSQL schema and Drizzle ORM migrations |
+| [sprinkle-sdk](https://github.com/sprinklelabs/sprinkle-sdk) | TypeScript SDK, React Query client, and Zod schemas |
+| [sprinkle-contracts](https://github.com/sprinklelabs/sprinkle-contracts) | Smart contracts, SprinkleCredits, DataRegistry, Payments |
 
 ---
 
