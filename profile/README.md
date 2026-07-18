@@ -1,41 +1,38 @@
-# Sprinkle Labs
+# Sprinkle
 
-**The developer cloud that unifies AI, wallets, compute, relay, storage, and domains under one API key.**
+> Developer cloud with on-chain billing — AI, managed wallets, relay, compute, storage, and automation under one API.
 
-Sprinkle gives developers a single platform to build intelligent, onchain applications without stitching together a dozen services.
+Sprinkle is a developer platform where every API call is metered with **cSPRINK** — an ERC-20 credit token on Robinhood Chain. Every spend is an on-chain transaction: auditable, tamper-proof, and portable.
 
 ---
 
-## What we build
+## Repositories
 
 | Repo | Description |
-|---|---|
-| [sprinkle-api](https://github.com/sprinklelabs/sprinkle-api) | REST API backend — auth, AI, wallets, relay, billing |
+|------|-------------|
+| [sprinkle-api](https://github.com/sprinklelabs/sprinkle-api) | Express 5 REST API — auth, AI, billing, wallets, relay |
+| [sprinkle-dashboard](https://github.com/sprinklelabs/sprinkle-dashboard) | React dashboard — projects, AI studio, usage & billing |
+| [sprinkle-site](https://github.com/sprinklelabs/sprinkle-site) | Marketing site and product documentation |
 | [sprinkle-db](https://github.com/sprinklelabs/sprinkle-db) | PostgreSQL schema and Drizzle ORM migrations |
-| [sprinkle-dashboard](https://github.com/sprinklelabs/sprinkle-dashboard) | React web dashboard for managing projects, keys, and usage |
-| [sprinkle-site](https://github.com/sprinklelabs/sprinkle-site) | Marketing site and full product documentation |
-| [sprinkle-sdk](https://github.com/sprinklelabs/sprinkle-sdk) | TypeScript SDK, React Query hooks, and Zod schemas |
+| [sprinkle-sdk](https://github.com/sprinklelabs/sprinkle-sdk) | TypeScript SDK, React Query client, and Zod schemas |
+| [sprinkle-contracts](https://github.com/sprinklelabs/sprinkle-contracts) | Smart contracts — SprinkleCredits, DataRegistry, Payments |
 
 ---
 
-## Platform overview
+## What makes Sprinkle different
 
-```
-Your app
-  └── @sprinkle/sdk
-        └── api.sprinkle.network
-              ├── /v1/ai          — chat, image, speech, embeddings
-              ├── /v1/wallets     — ERC-4337 smart accounts
-              ├── /v1/relay       — intent-based transaction relay
-              ├── /v1/compute     — GPU and serverless jobs
-              ├── /v1/storage     — object storage
-              └── /v1/domains     — domain provisioning
-```
+**On-chain billing.** Credit balances are ERC-20 token balances on Robinhood Chain — not database rows. Every AI call fires a spend() transaction. Users can audit every deduction on a block explorer. The platform cannot silently adjust your credits.
 
-## Contributing
+**One SDK, every primitive.** AI (streaming chat, images, vision, transcription), managed wallets, relay network, KV store, file storage, and compute jobs — all under a single authenticated API.
 
-All repos are open to contributions. Read the `CONTRIBUTING.md` in each repo before opening a pull request.
+**Model-agnostic AI.** Route requests to GPT-4o, Claude 3.7, Gemini 2.5, or Llama 3.3 — all priced in the same credits, all with the same on-chain proof of delivery.
 
-## License
+---
 
-MIT. See individual repos for details.
+## Stack
+
+Node.js 24 · TypeScript 5.9 · Express 5 · React 18 · Vite · Tailwind v4 · Drizzle ORM · PostgreSQL · ethers.js v6 · Robinhood Chain (4663)
+
+---
+
+Built by [khaledzyn](https://github.com/khaledzyn)
