@@ -19,6 +19,30 @@ Sprinkle is a developer platform where every API call is metered with **cSPRINK*
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart TD
+    site["sprinkle-site<br/>(marketing + docs)"]
+    dash["sprinkle-dashboard<br/>(projects, AI, billing)"]
+    api["sprinkle-api<br/>Express 5"]
+    pg["PostgreSQL<br/>Drizzle ORM"]
+    chain["Robinhood Chain<br/>chain ID 4663"]
+    credits["SprinkleCredits<br/>cSPRINK ERC-20"]
+    registry["SprinkleDataRegistry<br/>on-chain anchoring"]
+    payments["SprinklePayments<br/>vault & topup"]
+
+    site -->|REST| api
+    dash -->|REST + SSE| api
+    api -->|reads/writes| pg
+    api -->|spend + give| chain
+    chain --> credits
+    chain --> registry
+    chain --> payments
+```
+
+---
+
 ## What makes Sprinkle different
 
 **On-chain billing.** Credit balances are ERC-20 token balances on Robinhood Chain, not database rows. Every AI call fires a spend() transaction. Users can audit every deduction on a block explorer. The platform cannot silently adjust your credits.
