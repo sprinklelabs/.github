@@ -1,8 +1,8 @@
 # Sprinkle
 
-> Developer cloud with on-chain billing — AI, managed wallets, relay, compute, storage, and automation under one API.
+> Developer cloud with on-chain billing, AI, smart wallets, relay, compute, storage, and automation under one API.
 
-Sprinkle is a developer platform where every API call is metered with **cSPRINK** — an ERC-20 credit token on Robinhood Chain. Every spend is an on-chain transaction: auditable, tamper-proof, and portable.
+Sprinkle is a developer platform where every API call is metered with **cSPRINK**, an ERC-20 credit token on Robinhood Chain. Every spend is an on-chain transaction: auditable, tamper-proof, and portable.
 
 ---
 
@@ -10,22 +10,22 @@ Sprinkle is a developer platform where every API call is metered with **cSPRINK*
 
 | Repo | Description |
 |------|-------------|
-| [sprinkle-api](https://github.com/sprinklelabs/sprinkle-api) | Express 5 REST API — auth, AI, billing, wallets, relay |
-| [sprinkle-dashboard](https://github.com/sprinklelabs/sprinkle-dashboard) | React dashboard — projects, AI studio, usage & billing |
+| [sprinkle-api](https://github.com/sprinklelabs/sprinkle-api) | Express 5 REST API, auth, AI, billing, wallets, relay |
+| [sprinkle-dashboard](https://github.com/sprinklelabs/sprinkle-dashboard) | React dashboard, projects, AI studio, usage & billing |
 | [sprinkle-site](https://github.com/sprinklelabs/sprinkle-site) | Marketing site and product documentation |
 | [sprinkle-db](https://github.com/sprinklelabs/sprinkle-db) | PostgreSQL schema and Drizzle ORM migrations |
 | [sprinkle-sdk](https://github.com/sprinklelabs/sprinkle-sdk) | TypeScript SDK, React Query client, and Zod schemas |
-| [sprinkle-contracts](https://github.com/sprinklelabs/sprinkle-contracts) | Smart contracts — SprinkleCredits, DataRegistry, Payments |
+| [sprinkle-contracts](https://github.com/sprinklelabs/sprinkle-contracts) | Smart contracts, SprinkleCredits, DataRegistry, Payments |
 
 ---
 
 ## What makes Sprinkle different
 
-**On-chain billing.** Credit balances are ERC-20 token balances on Robinhood Chain — not database rows. Every AI call fires a spend() transaction. Users can audit every deduction on a block explorer. The platform cannot silently adjust your credits.
+**On-chain billing.** Credit balances are ERC-20 token balances on Robinhood Chain, not database rows. Every AI call fires a spend() transaction. Users can audit every deduction on a block explorer. The platform cannot silently adjust your credits.
 
-**One SDK, every primitive.** AI (streaming chat, images, vision, transcription), managed wallets, relay network, KV store, file storage, and compute jobs — all under a single authenticated API.
+**One SDK, every primitive.** AI (streaming chat, images, vision, transcription), managed wallets, relay network, KV store, file storage, and compute jobs, all under a single authenticated API.
 
-**Model-agnostic AI.** Route requests to GPT-4o, Claude 3.7, Gemini 2.5, or Llama 3.3 — all priced in the same credits, all with the same on-chain proof of delivery.
+**Model-agnostic AI.** Route requests to GPT-4o, Claude 3.7, Gemini 2.5, or Llama 3.3, all priced in the same credits, all with the same on-chain proof of delivery.
 
 ---
 
