@@ -20,6 +20,54 @@ No black-box billing. No surprise invoices. Every credit spent is a transaction 
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart TD
+    User(["User / Developer"])
+
+    User -->|browser| Dashboard
+
+    subgraph Dashboard ["Dashboard  /app"]
+        AI["AI Studio
+chat · image · vision · transcribe"]
+        WalletRelay["Wallets & Relay"]
+        ComputeFiles["Compute · Files · Domains"]
+        BillingKeys["Billing · API Keys · Analytics"]
+    end
+
+    Dashboard -->|REST + SSE| API
+
+    subgraph API ["sprinkle-api  ·  Express 5"]
+        AuthRoute["Auth
+nonce · oauth · session"]
+        AIRoute["AI
+chat · image · vision · transcribe"]
+        InfraRoute["Infrastructure
+compute · storage · domains · relay"]
+        BillingRoute["Billing & Wallets"]
+    end
+
+    API --> PG[("PostgreSQL")]
+    InfraRoute --> GCS["Google Cloud Storage"]
+
+    API -->|on-chain| Chain
+
+    subgraph Chain ["Robinhood Chain  ·  4663"]
+        Credits["SprinkleCredits
+cSPRINK ERC-20
+spend · give · balance"]
+        Registry["SprinkleDataRegistry
+content anchoring"]
+    end
+
+    AIRoute -.->|spend per request| Credits
+    AIRoute -.->|anchor response hash| Registry
+    BillingRoute -.->|give on topup| Credits
+```
+
+---
+
 ## The Dashboard
 
 Everything is managed from the Sprinkle dashboard at /app.
@@ -37,71 +85,6 @@ Everything is managed from the Sprinkle dashboard at /app.
 **Files** — Upload, store, and serve files. Public files are CDN-served, private files are access-controlled.
 
 **Billing** — View your cSPRINK balance, top up, and browse full spending history. Every line item links to the on-chain transaction hash.
-
----
-
-## App Architecture
-
-```mermaid
-flowchart LR
-    subgraph Dashboard ["/app — React Dashboard"]
-        direction TB
-        overview["Overview"]
-        projects["Projects"]
-        ai["AI Studio<br/>chat · image · vision · transcribe"]
-        wallets["Wallets"]
-        relay["Relay"]
-        compute["Compute"]
-        files["Files"]
-        domains["Domains"]
-        billing["Billing"]
-        keys["API Keys"]
-        analytics["Analytics"]
-        tasks["Tasks"]
-    end
-
-    subgraph API ["sprinkle-api — Express 5"]
-        direction TB
-        auth["auth"]
-        aiRoute["ai"]
-        walletsRoute["wallets"]
-        relayRoute["relay"]
-        computeRoute["compute"]
-        storageRoute["storage"]
-        domainsRoute["domains"]
-        billingRoute["billing"]
-        keysRoute["keys"]
-        analyticsRoute["analytics"]
-        tasksRoute["tasks"]
-    end
-
-    subgraph Infra ["Infrastructure"]
-        pg[("PostgreSQL")]
-        gcs["Google Cloud Storage"]
-    end
-
-    subgraph Chain ["Robinhood Chain 4663"]
-        credits["SprinkleCredits<br/>cSPRINK ERC-20"]
-        registry["SprinkleDataRegistry"]
-    end
-
-    Dashboard -->|REST + SSE| API
-    auth --> pg
-    aiRoute --> pg
-    aiRoute -->|spend| credits
-    aiRoute -->|anchor| registry
-    walletsRoute --> pg
-    relayRoute --> pg
-    computeRoute --> pg
-    storageRoute --> gcs
-    storageRoute --> pg
-    domainsRoute --> pg
-    billingRoute --> pg
-    billingRoute -->|give| credits
-    keysRoute --> pg
-    analyticsRoute --> pg
-    tasksRoute --> pg
-```
 
 ---
 
