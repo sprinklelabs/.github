@@ -22,23 +22,67 @@ Sprinkle is a developer platform where every API call is metered with **cSPRINK*
 ## Architecture
 
 ```mermaid
-flowchart TD
-    site["sprinkle-site<br/>(marketing + docs)"]
-    dash["sprinkle-dashboard<br/>(projects, AI, billing)"]
-    api["sprinkle-api<br/>Express 5"]
-    pg["PostgreSQL<br/>Drizzle ORM"]
-    chain["Robinhood Chain<br/>chain ID 4663"]
-    credits["SprinkleCredits<br/>cSPRINK ERC-20"]
-    registry["SprinkleDataRegistry<br/>on-chain anchoring"]
-    payments["SprinklePayments<br/>vault & topup"]
+flowchart LR
+    subgraph Dashboard ["/app — React Dashboard"]
+        direction TB
+        overview["Overview"]
+        projects["Projects"]
+        ai["AI Studio<br/>chat · image · vision · transcribe"]
+        wallets["Wallets"]
+        relay["Relay"]
+        compute["Compute"]
+        files["Files"]
+        domains["Domains"]
+        billing["Billing"]
+        keys["API Keys"]
+        analytics["Analytics"]
+        tasks["Tasks"]
+        build["Build"]
+    end
 
-    site -->|REST| api
-    dash -->|REST + SSE| api
-    api -->|reads/writes| pg
-    api -->|spend + give| chain
-    chain --> credits
-    chain --> registry
-    chain --> payments
+    subgraph API ["sprinkle-api — Express 5"]
+        direction TB
+        auth["auth<br/>nonce · verify · oauth"]
+        aiRoute["ai<br/>chat · image · vision · transcribe"]
+        walletsRoute["wallets"]
+        relayRoute["relay"]
+        computeRoute["compute"]
+        storageRoute["storage + files"]
+        domainsRoute["domains"]
+        billingRoute["billing"]
+        keysRoute["keys"]
+        analyticsRoute["analytics"]
+        tasksRoute["tasks"]
+        buildRoute["build"]
+    end
+
+    subgraph Infra ["Infrastructure"]
+        pg[("PostgreSQL")]
+        gcs["Google Cloud Storage"]
+    end
+
+    subgraph Chain ["Robinhood Chain 4663"]
+        credits["SprinkleCredits<br/>cSPRINK ERC-20"]
+        registry["SprinkleDataRegistry"]
+    end
+
+    Dashboard -->|REST + SSE| API
+    auth --> pg
+    aiRoute --> pg
+    aiRoute -->|spend| credits
+    aiRoute -->|anchor| registry
+    walletsRoute --> pg
+    relayRoute --> pg
+    computeRoute --> pg
+    storageRoute --> gcs
+    storageRoute --> pg
+    domainsRoute --> pg
+    billingRoute --> pg
+    billingRoute -->|give| credits
+    keysRoute --> pg
+    analyticsRoute --> pg
+    tasksRoute --> pg
+    buildRoute --> pg
 ```
 
 ---
